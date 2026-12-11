@@ -123,7 +123,7 @@ class BattleScene extends Phaser.Scene {
   attack(attacker,target,isPlayer){
     const distance=Math.abs(attacker.x-target.x);
     if(distance<125){
-      const guarded=isPlayer?false:(this.keys.block.isDown||this.touch.block);
+       const guarded=isPlayer?false:(this.keys.block.isDown||touch.block);
       if(!guarded){
         if(isPlayer)this.cpuHP-=10;else this.playerHP-=7;
         const dir=target.x>attacker.x?1:-1;
@@ -147,10 +147,9 @@ class BattleScene extends Phaser.Scene {
 const config={type:Phaser.AUTO,parent:"game",width:W,height:H,backgroundColor:"#171126",
   scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},
   physics:{default:"arcade",arcade:{gravity:{y:900},debug:false}},
-  scene:[BattleScene]};
+  scene:[]};
+
 const game=new Phaser.Game(config);
-game.scene.stop("Battle");
-game.scene.remove("Battle");
 game.scene.add("Battle",BattleScene,false);
 
 ui("start-btn").addEventListener("click",()=>showScreen("select"));
