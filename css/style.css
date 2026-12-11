@@ -1,31 +1,39 @@
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  width: 100%;
-  min-height: 100vh;
-  background: #111;
-  color: white;
-  font-family: Arial, sans-serif;
-  overflow: hidden;
-}
-
-#game-container {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-canvas {
-  display: block;
-  max-width: 100%;
-  max-height: 100vh;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700;800&display=swap');
+:root{--bg:#120f22;--panel:#21182f;--gold:#efbd4b;--cream:#f5edda;--blue:#347fe0;--green:#2a9a70;--red:#d84b52}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at top,#30213d,var(--bg) 60%);color:var(--cream);font-family:Inter,system-ui,sans-serif}
+body{padding:14px}
+#app{max-width:1000px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 14px}
+.brand{font:12px 'Press Start 2P',monospace;letter-spacing:1px}.brand b{color:var(--gold)}
+.tag,.eyebrow,.hint,footer{font-size:10px;letter-spacing:1.5px;color:#b9a9c6}
+#game-shell{position:relative;width:100%;aspect-ratio:16/9;min-height:280px;overflow:hidden;border:3px solid #8a6639;border-radius:10px;background:#171126;box-shadow:0 12px 40px #0008}
+#game{position:absolute;inset:0}
+#game canvas{display:block;width:100%!important;height:100%!important;image-rendering:pixelated}
+.screen{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:linear-gradient(90deg,#120f22dc,#21172bd9)}
+.screen.active{display:flex}
+h1{font:clamp(24px,5vw,52px)/1.35 'Press Start 2P',monospace;margin:8px 0;color:var(--cream);text-shadow:4px 4px #6b3f57}
+h1 span{color:var(--gold)}
+h2{font:clamp(15px,2.4vw,25px) 'Press Start 2P',monospace;margin:8px 0 20px;color:var(--gold)}
+.intro{max-width:440px;line-height:1.5;font-size:clamp(11px,1.5vw,15px);color:#e1d4e6}
+button{font:700 12px Inter,sans-serif;cursor:pointer;border:2px solid #f1cb72;border-radius:6px;padding:12px 18px;color:#21182b;background:#e7b94d;box-shadow:0 4px #8d632d;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:0 2px #8d632d}
+.primary{margin:14px 0 6px;min-width:190px;font:11px 'Press Start 2P',monospace;padding:15px 18px}
+.secondary{background:#30233c;color:var(--cream);border-color:#80698c;box-shadow:0 4px #171020}
+.hint{font-size:9px;letter-spacing:.5px}
+.choice-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.fighter-choice{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:115px;background:#30233e;color:white;border-color:#6d5878;box-shadow:0 4px #171020}
+.fighter-choice.selected,.arena-choice.selected{outline:3px solid var(--gold);background:#49334d}
+.fighter-choice small{font-size:10px;color:#d0c1d6}
+.portrait{width:56px;height:56px;display:grid;place-items:center;font:22px 'Press Start 2P';border:3px solid #fff5;image-rendering:pixelated}
+.nova{background:linear-gradient(135deg,#2676c8 50%,#e7b94d 50%)}
+.jax{background:linear-gradient(135deg,#b44b52 50%,#29243f 50%)}
+#fighter-desc{font-size:12px;color:#ded1e6}
+.arena-choice{background:#30233e;color:white;border-color:#6d5878;box-shadow:0 4px #171020}
+#mobile-controls{display:flex;justify-content:space-between;gap:12px;padding:12px 2px}
+.move-controls,.action-controls{display:flex;gap:8px}
+#mobile-controls button{min-width:48px;min-height:44px;padding:8px;font-size:10px;background:#2b2340;color:white;border-color:#74608c;box-shadow:0 3px #100d19}
+#mobile-controls .attack{background:#c64c4f;border-color:#f08c7b}
+footer{text-align:center;padding:6px;font-size:9px}
+@media(min-width:760px){#mobile-controls{max-width:540px;margin:auto}#mobile-controls button{min-width:62px}}
+@media(max-width:480px){body{padding:8px}.topbar{padding-bottom:8px}.tag{font-size:8px}#game-shell{min-height:250px}.screen{padding:10px}.primary{padding:12px 10px;min-width:160px;font-size:9px}.choice-row{gap:7px}.fighter-choice{min-width:100px;padding:8px}.portrait{width:42px;height:42px}#mobile-controls button{min-width:43px}}
