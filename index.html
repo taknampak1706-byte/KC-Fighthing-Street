@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#120f22">
+  <title>Pixel Rumble — Web Fighting Prototype</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <span class="brand">PIXEL <b>RUMBLE</b></span>
+      <span class="tag">WEB ARCADE PROTOTYPE</span>
+    </header>
+
+    <section id="game-shell">
+      <div id="game"></div>
+
+      <section id="screen-menu" class="screen active">
+        <p class="eyebrow">2D ARCADE • PIXEL STYLE</p>
+        <h1>PIXEL<br><span>RUMBLE</span></h1>
+        <p class="intro">Bangun roster, pilih arena, lalu mulai duel arcade bergaya kartun.</p>
+        <button id="start-btn" class="primary">MULAI</button>
+        <p class="hint">Prototype awal • Semua karakter dan aset dibuat orisinal</p>
+      </section>
+
+      <section id="screen-select" class="screen">
+        <p class="eyebrow">PLAYER 1</p>
+        <h2>PILIH KARAKTER</h2>
+        <div class="choice-row">
+          <button class="fighter-choice selected" data-fighter="nova">
+            <span class="portrait nova">N</span><b>NOVA</b><small>Seimbang</small>
+          </button>
+          <button class="fighter-choice" data-fighter="jax">
+            <span class="portrait jax">J</span><b>JAX</b><small>Cepat</small>
+          </button>
+        </div>
+        <p id="fighter-desc">NOVA — karakter seimbang untuk memulai.</p>
+        <button id="to-arena" class="primary">LANJUT</button>
+      </section>
+
+      <section id="screen-arena" class="screen">
+        <p class="eyebrow">STAGE SELECT</p>
+        <h2>PILIH ARENA</h2>
+        <div class="choice-row">
+          <button class="arena-choice selected" data-arena="city">KOTA SENJA</button>
+          <button class="arena-choice" data-arena="rooftop">ATAP GEDUNG</button>
+        </div>
+        <button id="fight-btn" class="primary">MULAI PERTARUNGAN</button>
+      </section>
+
+      <section id="screen-result" class="screen">
+        <p class="eyebrow">MATCH RESULT</p>
+        <h2 id="result-title">SELESAI!</h2>
+        <p id="result-copy">Pertandingan selesai.</p>
+        <button id="rematch-btn" class="primary">REMATCH</button>
+        <button id="menu-btn" class="secondary">MENU UTAMA</button>
+      </section>
+    </section>
+
+    <section id="mobile-controls" aria-label="Kontrol sentuh">
+      <div class="move-controls">
+        <button data-key="left">◀</button><button data-key="right">▶</button>
+      </div>
+      <div class="action-controls">
+        <button data-key="block">GUARD</button>
+        <button data-key="jump">JUMP</button>
+        <button data-key="attack" class="attack">HIT</button>
+      </div>
+    </section>
+
+    <footer>Kontrol desktop: A/D bergerak • W lompat • J menyerang • K bertahan</footer>
+  </main>
+  <script src="js/game.js"></script>
+</body>
+</html>
