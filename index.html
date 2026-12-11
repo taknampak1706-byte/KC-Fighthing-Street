@@ -1,78 +1,253 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#120f22">
-  <title>Pixel Rumble — Web Fighting Prototype</title>
+
+  <title>KC Fighting Street</title>
+
   <link rel="stylesheet" href="css/style.css">
+
   <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
 </head>
+
 <body>
+
   <main id="app">
+
+    <!-- TOP BAR -->
     <header class="topbar">
-      <span class="brand">PIXEL <b>RUMBLE</b></span>
-      <span class="tag">WEB ARCADE PROTOTYPE</span>
+      <div class="brand">
+        KC <b>FIGHTING STREET</b>
+      </div>
+      <div class="tag">INDONESIAN STREET BATTLE</div>
     </header>
 
+    <!-- GAME CONTAINER -->
     <section id="game-shell">
+
+      <!-- PHASER GAME -->
       <div id="game"></div>
 
+      <!-- MAIN MENU -->
       <section id="screen-menu" class="screen active">
-        <p class="eyebrow">2D ARCADE • PIXEL STYLE</p>
-        <h1>PIXEL<br><span>RUMBLE</span></h1>
-        <p class="intro">Bangun roster, pilih arena, lalu mulai duel arcade bergaya kartun.</p>
-        <button id="start-btn" class="primary">MULAI</button>
-        <p class="hint">Prototype awal • Semua karakter dan aset dibuat orisinal</p>
+        <p class="eyebrow">INDONESIAN STREET BATTLE</p>
+
+        <h1>KC <span>FIGHTING</span><br>STREET</h1>
+
+        <p class="intro">
+          Masuki arena jalanan. Buktikan kemampuanmu
+          dan jadilah legenda pertarungan.
+        </p>
+
+        <button id="start-btn" class="primary">
+          START GAME
+        </button>
+
+        <p class="hint">ORIGINAL STREET FIGHTING GAME</p>
       </section>
 
+      <!-- MODE SELECTION -->
+      <section id="screen-mode" class="screen">
+
+        <p class="eyebrow">SELECT GAME MODE</p>
+        <h2>PILIH MODE</h2>
+
+        <div class="choice-row mode-grid">
+
+          <button class="mode-choice selected" data-mode="cpu">
+            <b>1P VS CPU</b>
+            <small>Lawan komputer</small>
+          </button>
+
+          <button class="mode-choice" data-mode="pvp">
+            <b>LOCAL PVP</b>
+            <small>Dua pemain</small>
+          </button>
+
+          <button class="mode-choice" data-mode="tag">
+            <b>TAG TEAM</b>
+            <small>Pertarungan tim</small>
+          </button>
+
+          <button class="mode-choice" data-mode="survival">
+            <b>SURVIVAL</b>
+            <small>Bertahan selama mungkin</small>
+          </button>
+
+        </div>
+
+        <button id="mode-next" class="primary">
+          LANJUTKAN
+        </button>
+
+        <button id="mode-back" class="secondary">
+          KEMBALI
+        </button>
+
+      </section>
+
+      <!-- CHARACTER SELECTION -->
       <section id="screen-select" class="screen">
-        <p class="eyebrow">PLAYER 1</p>
+
+        <p class="eyebrow">FIGHTER SELECTION</p>
         <h2>PILIH KARAKTER</h2>
-        <div class="choice-row">
-          <button class="fighter-choice selected" data-fighter="nova">
-            <span class="portrait nova">N</span><b>NOVA</b><small>Seimbang</small>
-          </button>
-          <button class="fighter-choice" data-fighter="jax">
-            <span class="portrait jax">J</span><b>JAX</b><small>Cepat</small>
-          </button>
+
+        <div class="fighter-preview">
+          <div id="fighter-portrait" class="portrait nova">
+            N
+          </div>
+
+          <div class="fighter-info">
+            <h3 id="fighter-name">NOVA</h3>
+            <p id="fighter-desc">
+              Petarung seimbang dengan kemampuan adaptasi.
+            </p>
+            <div id="fighter-stats">
+              POWER  ★★★☆☆<br>
+              SPEED  ★★★☆☆
+            </div>
+          </div>
         </div>
-        <p id="fighter-desc">NOVA — karakter seimbang untuk memulai.</p>
-        <button id="to-arena" class="primary">LANJUT</button>
+
+        <div class="choice-row">
+
+          <button class="fighter-choice selected"
+            data-fighter="nova">
+            <span class="portrait nova">N</span>
+            <b>NOVA</b>
+            <small>Balanced Fighter</small>
+          </button>
+
+          <button class="fighter-choice"
+            data-fighter="jax">
+            <span class="portrait jax">J</span>
+            <b>JAX</b>
+            <small>Speed Fighter</small>
+          </button>
+
+        </div>
+
+        <button id="to-arena" class="primary">
+          LANJUTKAN
+        </button>
+
+        <button id="select-back" class="secondary">
+          KEMBALI
+        </button>
+
       </section>
 
+      <!-- ARENA SELECTION -->
       <section id="screen-arena" class="screen">
-        <p class="eyebrow">STAGE SELECT</p>
+
+        <p class="eyebrow">STAGE SELECTION</p>
         <h2>PILIH ARENA</h2>
+
         <div class="choice-row">
-          <button class="arena-choice selected" data-arena="city">KOTA SENJA</button>
-          <button class="arena-choice" data-arena="rooftop">ATAP GEDUNG</button>
+
+          <button class="arena-choice selected"
+            data-arena="city">
+            <b>KOTA SENJA</b>
+            <small>Urban Street</small>
+          </button>
+
+          <button class="arena-choice"
+            data-arena="rooftop">
+            <b>ATAP GEDUNG</b>
+            <small>Rooftop Battle</small>
+          </button>
+
         </div>
-        <button id="fight-btn" class="primary">MULAI PERTARUNGAN</button>
+
+        <button id="fight-btn" class="primary">
+          MULAI PERTARUNGAN
+        </button>
+
+        <button id="arena-back" class="secondary">
+          KEMBALI
+        </button>
+
       </section>
 
-      <section id="screen-result" class="screen">
-        <p class="eyebrow">MATCH RESULT</p>
-        <h2 id="result-title">SELESAI!</h2>
-        <p id="result-copy">Pertandingan selesai.</p>
-        <button id="rematch-btn" class="primary">REMATCH</button>
-        <button id="menu-btn" class="secondary">MENU UTAMA</button>
+      <!-- BATTLE HUD -->
+      <section id="battle-hud" class="battle-hud">
+
+        <div class="health-panel player-panel">
+          <span id="player-label">PLAYER 1</span>
+          <div class="health-track">
+            <div id="player-health" class="health-fill"></div>
+          </div>
+        </div>
+
+        <div class="battle-timer">
+          <span id="round-label">ROUND 1</span>
+          <b id="timer">99</b>
+        </div>
+
+        <div class="health-panel cpu-panel">
+          <span id="enemy-label">CPU</span>
+          <div class="health-track">
+            <div id="enemy-health" class="health-fill"></div>
+          </div>
+        </div>
+
+        <div id="combo-counter">0 HIT</div>
+
       </section>
+
+      <!-- RESULT SCREEN -->
+      <section id="screen-result" class="screen">
+
+        <p class="eyebrow">MATCH RESULT</p>
+
+        <h2 id="result-title">VICTORY!</h2>
+
+        <p id="result-copy">
+          Pertandingan telah selesai.
+        </p>
+
+        <button id="rematch-btn" class="primary">
+          REMATCH
+        </button>
+
+        <button id="menu-btn" class="secondary">
+          MAIN MENU
+        </button>
+
+      </section>
+
     </section>
 
-    <section id="mobile-controls" aria-label="Kontrol sentuh">
+    <!-- MOBILE CONTROLS -->
+    <section id="mobile-controls"
+      aria-label="Kontrol permainan">
+
       <div class="move-controls">
-        <button data-key="left">◀</button><button data-key="right">▶</button>
+        <button data-key="left">◀</button>
+        <button data-key="right">▶</button>
       </div>
+
       <div class="action-controls">
         <button data-key="block">GUARD</button>
         <button data-key="jump">JUMP</button>
         <button data-key="attack" class="attack">HIT</button>
       </div>
+
     </section>
 
-    <footer>Kontrol desktop: A/D bergerak • W lompat • J menyerang • K bertahan</footer>
+    <footer>
+      KC FIGHTING STREET © 2026
+      <br>
+      ORIGINAL INDONESIAN STREET FIGHTING GAME
+    </footer>
+
   </main>
+
+  <!-- GAME JAVASCRIPT -->
   <script src="js/game.js"></script>
+
 </body>
 </html>
